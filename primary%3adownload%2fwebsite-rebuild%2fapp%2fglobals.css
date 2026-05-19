@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #1A0A4B;
+  --primary-foreground: #ffffff;
+  --secondary: #F7F8FA;
+  --secondary-foreground: #1A0A4B;
+  --muted: #F0F2F5;
+  --muted-foreground: #9AA3B2;
+  --accent: #8DC63F;
+  --accent-foreground: #1A0A4B;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: #E2E6ED;
+  --input: #E2E6ED;
+  --ring: #8DC63F;
+  --radius: 0.75rem;
+  
+  /* EcoInterns Custom Colors */
+  --navy: #1A0A4B;
+  --navy2: #2A1566;
+  --lime: #8DC63F;
+  --lime2: #A0D44E;
+  --forest: #3A7D0A;
+  --offwhite: #F7F8FA;
+  --gray1: #F0F2F5;
+  --gray2: #E2E6ED;
+  --gray3: #9AA3B2;
+  --dark: #111827;
+  --body: #374151;
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Custom color tokens */
+  --color-navy: var(--navy);
+  --color-navy2: var(--navy2);
+  --color-lime: var(--lime);
+  --color-lime2: var(--lime2);
+  --color-forest: var(--forest);
+  --color-offwhite: var(--offwhite);
+  --color-gray1: var(--gray1);
+  --color-gray2: var(--gray2);
+  --color-gray3: var(--gray3);
+  --color-dark: var(--dark);
+  --color-body: var(--body);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--gray1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--lime);
+  border-radius: 3px;
+}
+
+/* Blink animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.animate-blink {
+  animation: blink 1.8s infinite;
+}
